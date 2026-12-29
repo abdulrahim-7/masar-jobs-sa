@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مَسار" />
+  <meta name="description" content="تطبيق ويب قابل للتثبيت يجمع وظائف الموارد البشرية وبرامج الخريجين في السعودية لعبدالرحيم المالكي." />
+  <title>مَسار — وظائف عبدالرحيم المالكي</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --subtle: #eef2f5;
+      --border: #d9e1e8;
+      --text: #102027;
+      --muted: #526570;
+      --primary: #0f766e;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(15, 118, 110, 0.11);
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.12);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.13);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.11);
+      --link: #0369a1;
+      --link-soft: rgba(3, 105, 161, 0.11);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1417;
+        --card: #131f24;
+        --subtle: #1b2a30;
+        --border: #263941;
+        --text: #edf2f4;
+        --muted: #98adb7;
+        --primary: #14b8a6;
+        --primary-fg: #042f2e;
+        --primary-soft: rgba(20, 184, 166, 0.15);
+        --success: #34d399;
+        --success-soft: rgba(52, 211, 153, 0.14);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.15);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --link: #38bdf8;
+        --link-soft: rgba(56, 189, 248, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "SF Pro Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    nav.tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: -1px;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main { padding: 18px 0 42px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-primary { background: var(--primary-soft); color: var(--primary); }
+    .pill-success { background: var(--success-soft); color: var(--success); }
+    .pill-warning { background: var(--warning-soft); color: var(--warning); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-link { background: var(--link-soft); color: var(--link); }
+    .pill-muted { background: var(--subtle); color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: opacity 140ms ease, background 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+    .btn-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .textarea { resize: vertical; line-height: 1.55; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .job-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 140ms ease;
+    }
+    .job-card:hover { border-color: var(--primary); }
+    .job-title {
+      font-size: 15px;
+      font-weight: 800;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: right;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .job-title:hover { color: var(--primary); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .divider { border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .ring {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring svg { transform: rotate(-90deg); }
+    .ring span { position: absolute; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .search-bar { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 640px) {
+      .search-bar { flex-direction: row; }
+      .search-bar .search-input-wrap { flex: 1; }
+    }
+
+    .kpi {
+      text-align: right;
+      cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi-num { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+    .hidden { display: none !important; }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .modal-wrap.drawer { align-items: stretch; justify-content: flex-end; }
+      .modal-wrap.center { align-items: center; padding: 16px; }
+    }
+    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+    .sheet {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-height: 92vh;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .modal-wrap.drawer .sheet {
+        max-width: 520px;
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+        border-top: 0;
+        border-right: 1px solid var(--border);
+      }
+      .modal-wrap.center .sheet {
+        max-width: 460px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+    }
+    .sheet-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .sheet-body { padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .sheet-foot { padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; }
+
+    #toastHost {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      left: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      #toastHost { right: auto; width: 340px; }
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn.saved { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <div style="min-width:0">
+            <div class="row" style="gap:6px">
+              <span class="brand-title">مَسار</span>
+              <span class="pill pill-success" id="syncBadge">محدّث</span>
+            </div>
+            <div class="brand-sub">Abdulrahim Almalki, Assoc CIPD · Entry-Level HR</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="installAppBtn" class="btn btn-primary btn-sm hidden" type="button">تثبيت التطبيق</button>
+          <button id="iosHintBtn" class="btn btn-sm" type="button">تثبيت على الجوال</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="التنقل الرئيسي">
+        <button class="tab-btn active" data-tab="jobs">الوظائف <span class="pill pill-primary" id="tabJobsCount">0</span></button>
+        <button class="tab-btn" data-tab="updates">التحديث المستمر</button>
+        <button class="tab-btn" data-tab="applications">طلباتي <span class="pill pill-muted" id="tabAppsCount">0</span></button>
+        <button class="tab-btn" data-tab="profile">CV &amp; Cover Letter (EN)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: JOBS -->
+    <section id="view-jobs" class="stack">
+      <div class="card row between" style="gap:12px">
+        <div class="stack" style="gap:4px">
+          <div class="row" style="gap:6px">
+            <strong dir="ltr">Abdulrahim Almalki, Assoc CIPD</strong>
+            <span class="pill pill-success">CIPD Level 5 · Aston 2:1</span>
+          </div>
+          <div class="muted" id="feedMeta">جاري تحميل آخر الوظائف...</div>
+        </div>
+        <div class="row">
+          <button id="refreshFeedBtn" class="btn btn-sm" type="button">تحديث القائمة ↻</button>
+          <button id="copyGeneralLetterBtn" class="btn btn-primary btn-sm" type="button">Copy Cover Letter (EN)</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input id="searchInput" class="input" type="search" placeholder="ابحث بالشركة، المسمى الوظيفي، المدينة، أو المنصة..." />
+        </div>
+        <select id="sortSelect" class="select" style="width:auto;min-width:200px">
+          <option value="entryFirst">الأنسب لبدايتك (0–2 سنة أولاً)</option>
+          <option value="newest">الأحدث نشراً</option>
+          <option value="match">الأعلى تطابقاً</option>
+        </select>
+      </div>
+
+      <div class="chips" id="quickChips">
+        <button class="chip active" data-chip="all">الكل</button>
+        <button class="chip" data-chip="entry">دخول بدون خبرة HR (0–2 سنة)</button>
+        <button class="chip" data-chip="gdp">برامج الخريجين (GDP)</button>
+        <button class="chip" data-chip="saudi">للسعوديين / تفضيل</button>
+        <button class="chip" data-chip="الرياض">الرياض</button>
+        <button class="chip" data-chip="جدة ومكة">جدة ومكة</button>
+        <button class="chip" data-chip="البحر الأحمر">البحر الأحمر</button>
+        <button class="chip" data-chip="saved">المحفوظة</button>
+      </div>
+
+      <div class="muted" id="resultsCount"></div>
+      <div id="jobsList" class="grid-2"></div>
+      <div id="jobsEmpty" class="card hidden" style="text-align:center;padding:28px">
+        <p style="margin:0 0 8px;font-weight:700">لا توجد نتائج مطابقة للبحث الحالي</p>
+        <button id="resetSearchBtn" class="btn btn-primary btn-sm" type="button">إظهار جميع الوظائف</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: UPDATES & LIVE LINKS -->
+    <section id="view-updates" class="hidden stack">
+      <div class="card stack">
+        <div>
+          <h2 style="margin:0;font-size:16px">بحث آخر 24 ساعة وتنبيهات تلقائية يومية</h2>
+          <p class="muted" style="margin:4px 0 0">يتحدث ملف <code>data/jobs.json</code> يومياً الساعة 6:00 صباحاً بتوقيت الرياض عبر GitHub Actions عند ربط تنبيهات RSS أو البريد.</p>
+        </div>
+
+        <div class="grid-3">
+          <label class="field">المسمى الوظيفي
+            <select id="liveRoleSelect" class="select">
+              <option value="HR Coordinator">HR Coordinator</option>
+              <option value="HR Assistant">HR Assistant</option>
+              <option value="HR Officer">HR Officer</option>
+              <option value="HR Graduate Program">HR Graduate Program (GDP)</option>
+              <option value="People and Culture">People &amp; Culture Associate</option>
+              <option value="Employee Relations">Employee Relations Officer</option>
+              <option value="CIPD">CIPD (Entry / Graduate)</option>
+            </select>
+          </label>
+          <label class="field">المدينة
+            <select id="liveCitySelect" class="select">
+              <option value="Saudi Arabia">السعودية كاملة</option>
+              <option value="Riyadh">الرياض</option>
+              <option value="Jeddah">جدة</option>
+              <option value="Taif">الطائف</option>
+              <option value="Eastern Province">الشرقية</option>
+              <option value="Makkah">مكة المكرمة</option>
+              <option value="NEOM">نيوم</option>
+            </select>
+          </label>
+          <label class="field">فترة النشر
+            <select id="liveTimeSelect" class="select">
+              <option value="24h">آخر 24 ساعة</option>
+              <option value="3d">آخر 3 أيام</option>
+              <option value="7d" selected>آخر 7 أيام</option>
+              <option value="30d">آخر 30 يوم</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card" style="background:var(--bg);padding:12px">
+          <div class="row between" style="gap:10px">
+            <div style="min-width:0;flex:1">
+              <div class="muted">عبارة تنبيه يومي (LinkedIn / Indeed / Google Alerts):</div>
+              <div id="liveBool" dir="ltr" class="mono" style="font-size:12px;margin-top:4px;word-break:break-word"></div>
+            </div>
+            <button id="copyBoolBtn" class="btn btn-primary btn-sm" type="button">نسخ</button>
+          </div>
+        </div>
+
+        <div id="livePlatformsGrid" class="grid-3"></div>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3 style="margin:0;font-size:14px">استيراد دفعة وظائف إضافية (JSON)</h3>
+          <p class="muted" style="margin:3px 0 0">أضف أي دفعة جديدة يدوياً وستُحفظ على جهازك بجانب الوظائف القادمة من GitHub.</p>
+        </div>
+        <textarea id="jsonInput" dir="ltr" class="textarea mono" rows="4" placeholder='[{"title":"HR Coordinator","company":"...","city":"Riyadh","source":"LinkedIn","url":"https://...","postedDate":"2026-12-30","level":"entry"}]'></textarea>
+        <div class="row between">
+          <span class="muted" id="jsonStatus"></span>
+          <button id="importJsonBtn" class="btn btn-primary btn-sm" type="button">إضافة الجديد</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3 style="margin:0;font-size:14px">بوابات التوظيف الرسمية (برامج خريجين وأول دور HR)</h3>
+        <div id="employersGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: APPLICATIONS -->
+    <section id="view-applications" class="hidden stack">
+      <div class="grid-4">
+        <button class="kpi" data-app-filter="all"><div class="muted">الإجمالي</div><div class="kpi-num" id="kpiTotal">0</div></button>
+        <button class="kpi" data-app-filter="تم التقديم"><div class="muted">تم التقديم</div><div class="kpi-num" style="color:var(--primary)" id="kpiApplied">0</div></button>
+        <button class="kpi" data-app-filter="قيد المراجعة"><div class="muted">قيد المراجعة</div><div class="kpi-num" style="color:var(--warning)" id="kpiReview">0</div></button>
+        <button class="kpi" data-app-filter="دعوة مقابلة"><div class="muted">مقابلات</div><div class="kpi-num" style="color:var(--success)" id="kpiInterview">0</div></button>
+      </div>
+      <div class="row between">
+        <div class="chips" style="flex:1">
+          <button class="chip app-chip active" data-app-filter="all">الكل</button>
+          <button class="chip app-chip" data-app-filter="تم التقديم">تم التقديم</button>
+          <button class="chip app-chip" data-app-filter="قيد المراجعة">قيد المراجعة</button>
+          <button class="chip app-chip" data-app-filter="دعوة مقابلة">دعوة مقابلة</button>
+          <button class="chip app-chip" data-app-filter="مرفوض">مرفوض</button>
+        </div>
+        <div class="row">
+          <button id="addManualBtn" class="btn btn-primary btn-sm" type="button">+ طلب خارجي</button>
+          <button id="exportCsvBtn" class="btn btn-sm" type="button">تصدير CSV</button>
+        </div>
+      </div>
+      <div id="appsList" class="stack"></div>
+      <div id="appsEmpty" class="card hidden" style="text-align:center;padding:28px">
+        <p style="margin:0 0 6px;font-weight:700">لا توجد طلبات مسجلة بعد</p>
+        <p class="muted" style="margin:0 0 12px">قدّم على الوظيفة عبر الرابط الرسمي ثم اضغط «تم التقديم» لتتابعها هنا.</p>
+        <button id="goJobsBtn" class="btn btn-primary btn-sm" type="button">العودة للوظائف</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: ENGLISH SUMMARY & COVER LETTER -->
+    <section id="view-profile" class="hidden stack" dir="ltr">
+      <div class="card stack" style="text-align:left">
+        <div class="row between">
+          <div>
+            <h2 style="margin:0;font-size:17px">ABDULRAHIM ALMALKI, Assoc CIPD</h2>
+            <div class="muted">CIPD Level 5 Qualified · BSc HR &amp; Business Management (2:1), Aston University UK</div>
+            <div class="muted"><a href="https://linkedin.com/in/almalki-hr" target="_blank" rel="noopener noreferrer" style="color:var(--link)">linkedin.com/in/almalki-hr</a></div>
+          </div>
+          <span class="pill pill-success">No Prior HR Experience Claimed</span>
+        </div>
+
+        <div class="card" style="background:var(--bg);padding:12px">
+          <div class="grid-3" style="gap:10px;align-items:end">
+            <label class="field">Phone (saved privately on this device)
+              <input id="contactPhone" class="input" type="tel" placeholder="+966 5X XXX XXXX" />
+            </label>
+            <label class="field">Email (saved privately on this device)
+              <input id="contactEmail" class="input" type="email" placeholder="your-email@example.com" />
+            </label>
+            <button id="saveContactBtn" class="btn btn-primary btn-sm" type="button" style="height:39px">Save Contact Info</button>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:6px">
+          <div class="row between">
+            <strong style="font-size:12px">REVISED ENGLISH PROFESSIONAL SUMMARY</strong>
+            <button id="copySummaryBtn" class="btn btn-primary btn-sm" type="button">Copy Summary</button>
+          </div>
+          <textarea id="enSummaryBox" class="textarea" rows="5" readonly></textarea>
+        </div>
+
+        <div class="stack" style="gap:6px">
+          <div class="row between">
+            <strong style="font-size:12px">MASTER ENGLISH COVER LETTER</strong>
+            <button id="copyMasterLetterBtn" class="btn btn-sm" type="button">Copy Cover Letter</button>
+          </div>
+          <textarea id="enMasterLetterBox" class="textarea" rows="11" readonly></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL DRAWER -->
+  <div id="detailModal" class="modal-wrap drawer hidden">
+    <div class="backdrop" id="detailBackdrop"></div>
+    <aside class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div style="min-width:0">
+          <div class="row" style="gap:6px;margin-bottom:4px">
+            <span id="dSource" class="pill pill-link"></span>
+            <span id="dDate" class="muted"></span>
+          </div>
+          <h2 id="dTitle" style="margin:0;font-size:16px"></h2>
+          <div id="dMeta" class="muted"></div>
+        </div>
+        <button id="closeDetailBtn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sheet-body" id="dBody"></div>
+      <div class="sheet-foot">
+        <a id="dApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1">فتح الإعلان والتقديم ↗</a>
+        <button id="dMarkBtn" class="btn" type="button"></button>
+        <button id="dSaveBtn" class="btn" type="button"></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MANUAL APP MODAL -->
+  <div id="manualModal" class="modal-wrap center hidden">
+    <div class="backdrop" id="manualBackdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 style="margin:0;font-size:15px">تسجيل طلب خارجي</h2>
+        <button id="closeManualBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="sheet-body">
+        <label class="field">المسمى الوظيفي<input id="manRole" class="input" placeholder="HR Coordinator" /></label>
+        <label class="field">الشركة / الجهة<input id="manCompany" class="input" placeholder="Company Name" /></label>
+        <label class="field">المدينة<input id="manCity" class="input" placeholder="Riyadh" /></label>
+        <label class="field">المنصة
+          <select id="manSource" class="select">
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="بوابة رسمية">بوابة رسمية</option>
+            <option value="صبّار (Sabbar)">صبّار (Sabbar)</option>
+            <option value="بيت.كوم (Bayt)">بيت.كوم (Bayt)</option>
+            <option value="Indeed SA">Indeed SA</option>
+            <option value="Naukrigulf">Naukrigulf</option>
+          </select>
+        </label>
+        <label class="field">ملاحظة أو رابط<input id="manNote" class="input" placeholder="URL or note..." /></label>
+      </div>
+      <div class="sheet-foot" style="justify-content:flex-end">
+        <button id="cancelManualBtn" class="btn" type="button">إلغاء</button>
+        <button id="saveManualBtn" class="btn btn-primary" type="button">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE INSTALL GUIDE MODAL -->
+  <div id="installGuideModal" class="modal-wrap center hidden">
+    <div class="backdrop" id="installBackdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 style="margin:0;font-size:15px">تثبيت «مَسار» كتطبيق على جوالك</h2>
+        <button id="closeInstallBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="card" style="background:var(--bg);padding:12px">
+          <strong>آيفون (iPhone / Safari):</strong>
+          <ol class="muted" style="margin:6px 0 0;padding-right:18px">
+            <li>افتح رابط التطبيق في متصفح <strong>Safari</strong>.</li>
+            <li>اضغط زر المشاركة <strong>Share (↑)</strong> بالأسفل.</li>
+            <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+            <li>اضغط <strong>إضافة (Add)</strong> وسيظهر بأيقونة مستقلة كأي تطبيق.</li>
+          </ol>
+        </div>
+        <div class="card" style="background:var(--bg);padding:12px">
+          <strong>أندرويد (Android / Chrome):</strong>
+          <ol class="muted" style="margin:6px 0 0;padding-right:18px">
+            <li>افتح رابط التطبيق في متصفح <strong>Chrome</strong>.</li>
+            <li>اضغط زر <strong>تثبيت التطبيق</strong> بالأعلى، أو قائمة النقاط (⋮).</li>
+            <li>اختر <strong>Install app / إضافة إلى الشاشة الرئيسية</strong>.</li>
+          </ol>
+        </div>
+        <p class="muted" style="margin:0">ملاحظة: يتم تخزين طلباتك ومحفوظاتك محلياً على جوالك، والوظائف الجديدة تتحدث تلقائياً من <code>data/jobs.json</code> كلما فتحْت التطبيق.</p>
+      </div>
+      <div class="sheet-foot" style="justify-content:flex-end">
+        <button id="okInstallBtn" class="btn btn-primary" type="button">فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastHost"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'masar_pwa_state_v1';
+
+      const EN_SUMMARY = `CIPD Level 5-qualified graduate (Assoc CIPD) completing a UK Bachelor's degree in Human Resources and Business Management (Upper Second Class Honours – 2:1) at Aston University (Sep 2023 – Aug 2026). Combines strong academic knowledge of employee relations, HR policy, and people management with transferable practical experience in regulated administrative coordination, confidentiality, and compliance (as an Assistant Manager assigned to the Saudi Central Bank, Taif), as well as front-desk scheduling at Boudl Hotel and client relations at Abdul Latif Jameel Company. Seeking my first dedicated Human Resources or Graduate Development opportunity in Saudi Arabia. Bilingual in Arabic (Native) and English (Fluent), proficient in Advanced Excel, and open to relocation.`;
+
+      function buildCoverLetter(company, role, city) {
+        const phone = (typeof state !== 'undefined' && state.contactPhone) ? state.contactPhone : '[Your Phone]';
+        const email = (typeof state !== 'undefined' && state.contactEmail) ? state.contactEmail : '[Your Email]';
+        return `Dear ${company || '[Company Name]'} Hiring Team,
+
+I am writing to express my strong interest in the ${role || 'HR Coordinator / Graduate HR'} opportunity (${city || 'Saudi Arabia'}). I am an Assoc CIPD-qualified graduate holding a CIPD Level 5 Associate Diploma in People Management and a UK Bachelor's degree in Human Resources and Business Management (Upper Second Class Honours – 2:1) from Aston University.
+
+I am transitioning into my first dedicated Human Resources role, bringing solid academic knowledge of employee relations, HR policy, and people management alongside transferable practical experience in regulated administrative and customer-facing environments. While working as an Assistant Manager with Abu Sarhad Company assigned to the Saudi Central Bank (SAMA) in Taif, I applied strict security, confidentiality, and compliance procedures, maintained institutional records with high accuracy, and supported administrative coordination across teams. Earlier, I managed high-volume scheduling and enquiries at Boudl Hotel and supported client relations and accurate case tracking at Abdul Latif Jameel Company.
+
+I am bilingual in Arabic (Native) and English (Fluent), proficient in Advanced Excel for data tracking and reporting, and open to relocation anywhere in Saudi Arabia. I would welcome the opportunity to contribute to your team and grow within the organisation.
+
+Thank you for your time and consideration.
+
+Best regards,
+Abdulrahim Almalki, Assoc CIPD
+${phone} | ${email}
+https://linkedin.com/in/almalki-hr`;
+      }
+
+      const EMPLOYERS = [
+        { name: 'البنك المركزي (SAMA)', role: 'Graduate & Admin', url: 'https://www.sama.gov.sa/en-us/career/pages/default.aspx' },
+        { name: 'مصرف الراجحي', role: 'Blue Generation GDP', url: 'https://careers.alrajhibank.com.sa/' },
+        { name: 'صندوق الاستثمارات (PIF)', role: 'GDP 2024–2026', url: 'https://www.pif.gov.sa/en/careers/graduate-development-program/' },
+        { name: 'نيوم (NEOM)', role: 'GrOW & Early Career', url: 'https://careers.neom.com/' },
+        { name: 'أرامكو السعودية', role: 'Graduate Track', url: 'https://www.aramco.com/en/careers/for-saudi-applicants/career-opportunities/graduate-applicant-opportunities' },
+        { name: 'مجموعة stc', role: 'GDP & Talent', url: 'https://careers.stc.com.sa/' },
+        { name: 'شركة روشن (ROSHN)', role: 'People & Culture', url: 'https://www.roshn.sa/en/careers' },
+        { name: 'القدية (Qiddiya)', role: 'Early Career', url: 'https://qiddiya.com/careers/' }
+      ];
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      const saved = loadState();
+      const state = {
+        remoteJobs: [],
+        lastUpdatedLabel: 'غير متاح',
+        customJobs: saved.customJobs || [],
+        savedIds: saved.savedIds || [],
+        applications: saved.applications || [],
+        externalApps: saved.externalApps || [],
+        contactPhone: saved.contactPhone || '',
+        contactEmail: saved.contactEmail || '',
+        search: '',
+        sort: 'entryFirst',
+        chip: 'all',
+        appFilter: 'all',
+        activeTab: 'jobs',
+        detailId: null
+      };
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            customJobs: state.customJobs,
+            savedIds: state.savedIds,
+            applications: state.applications,
+            externalApps: state.externalApps,
+            contactPhone: state.contactPhone,
+            contactEmail: state.contactEmail
+          }));
+        } catch (e) {}
+      }
+
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function toast(msg) {
+        const host = document.getElementById('toastHost');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+
+      function copy(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+        } else { fallbackCopy(txt, msg); }
+      }
+      function fallbackCopy(txt, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(msg); } catch (e) { toast('انسخ النص يدوياً'); }
+        ta.remove();
+      }
+
+      function mergedJobs() {
+        const seen = new Set();
+        return [...state.customJobs, ...state.remoteJobs].filter((j) => {
+          const k = (j.url || j.id || '').toLowerCase();
+          if (!k || seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        }).map((j) => ({
+          ...j,
+          application: state.applications.find((a) => a.jobId === j.id) || null,
+          isSaved: state.savedIds.includes(j.id)
+        }));
+      }
+
+      function filteredJobs() {
+        let list = mergedJobs();
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          list = list.filter((j) =>
+            `${j.title} ${j.titleEn} ${j.company} ${j.city} ${j.source} ${(j.tags || []).join(' ')}`.toLowerCase().includes(q)
+          );
+        }
+        if (state.chip === 'entry') list = list.filter((j) => j.level === 'entry');
+        else if (state.chip === 'gdp') list = list.filter((j) => j.isGdp);
+        else if (state.chip === 'saudi') list = list.filter((j) => j.isSaudi);
+        else if (state.chip === 'saved') list = list.filter((j) => j.isSaved);
+        else if (['الرياض', 'جدة ومكة', 'البحر الأحمر'].includes(state.chip)) list = list.filter((j) => j.region === state.chip);
+
+        const rank = { entry: 0, mid: 1, stretch: 2 };
+        if (state.sort === 'entryFirst') {
+          list.sort((a, b) => (rank[a.level] ?? 1) - (rank[b.level] ?? 1) || (b.score ?? 80) - (a.score ?? 80) || String(b.postedDate || '').localeCompare(String(a.postedDate || '')));
+        } else if (state.sort === 'newest') {
+          list.sort((a, b) => String(b.postedDate || '').localeCompare(String(a.postedDate || '')) || (b.score ?? 80) - (a.score ?? 80));
+        } else {
+          list.sort((a, b) => (b.score ?? 80) - (a.score ?? 80));
+        }
+        return list;
+      }
+
+      function ringSvg(score) {
+        const s = score ?? 85;
+        const r = 19, c = 2 * Math.PI * r, off = c - (s / 100) * c;
+        const col = s >= 90 ? 'var(--success)' : s >= 78 ? 'var(--primary)' : 'var(--warning)';
+        return `<div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--border)" stroke-width="4"/><circle cx="24" cy="24" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" stroke-linecap="round"/></svg><span style="color:${col}">${s}%</span></div>`;
+      }
+
+      function renderJobs() {
+        const all = mergedJobs();
+        const list = filteredJobs();
+        const unapplied = all.filter((j) => !j.application).length;
+        const entryN = all.filter((j) => j.level === 'entry').length;
+
+        document.getElementById('tabJobsCount').textContent = unapplied;
+        document.getElementById('tabAppsCount').textContent = state.applications.length + state.externalApps.length;
+        document.getElementById('feedMeta').textContent = `${all.length} وظيفة (${entryN} مناسبة للدخول بدون خبرة HR) · آخر تحديث: ${state.lastUpdatedLabel}`;
+        document.getElementById('resultsCount').textContent = `عرض ${list.length} من أصل ${all.length} وظيفة`;
+        document.getElementById('syncBadge').textContent = state.lastUpdatedLabel;
+
+        const el = document.getElementById('jobsList');
+        const empty = document.getElementById('jobsEmpty');
+        if (!list.length) { el.innerHTML = ''; empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        el.innerHTML = list.map((j) => {
+          const lvlCls = j.level === 'entry' ? 'pill-success' : j.level === 'mid' ? 'pill-warning' : 'pill-muted';
+          return `
+            <article class="card job-card">
+              <div class="stack" style="gap:10px">
+                <div class="row between" style="align-items:flex-start;flex-wrap:nowrap">
+                  <div class="stack" style="gap:5px;min-width:0;flex:1">
+                    <div class="row" style="gap:5px">
+                      <span class="pill pill-link">${esc(j.source)}</span>
+                      <span class="pill ${lvlCls}">${esc(j.expLabel || j.level)}</span>
+                      ${j.application ? '<span class="pill pill-primary">تم التقديم ✓</span>' : ''}
+                    </div>
+                    <button class="job-title" data-open="${esc(j.id)}">${esc(j.title)}</button>
+                    <div class="muted">${esc(j.company)} · ${esc(j.city)} · ${esc(j.postedDate || '')}</div>
+                  </div>
+                  ${ringSvg(j.score)}
+                </div>
+                <div class="muted" style="line-height:1.6">${esc(j.whyFit || j.summary || '')}</div>
+                <div class="row" style="gap:5px">${(j.tags || []).map((t) => `<span class="pill pill-muted">${esc(t)}</span>`).join('')}</div>
+              </div>
+              <div class="row divider" style="gap:6px">
+                <a class="btn btn-primary btn-sm" style="flex:1" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">فتح والتقديم ↗</a>
+                <button class="btn btn-sm" data-copy="${esc(j.id)}" type="button">Copy EN</button>
+                <button class="btn btn-sm ${j.application ? 'btn-success' : ''}" data-apply="${esc(j.id)}" type="button">${j.application ? 'قدّمت ✓' : 'تم التقديم'}</button>
+                <button class="icon-btn ${j.isSaved ? 'saved' : ''}" data-save="${esc(j.id)}" type="button" aria-label="حفظ">${j.isSaved ? '★' : '☆'}</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderUpdates() {
+        const role = document.getElementById('liveRoleSelect').value;
+        const city = document.getElementById('liveCitySelect').value;
+        const tf = document.getElementById('liveTimeSelect').value;
+        const loc = city === 'Saudi Arabia' ? 'Saudi Arabia' : `${city} Saudi Arabia`;
+        const slugRole = role.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const slugCity = city.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const liTime = tf === '24h' ? 'r86400' : tf === '3d' ? 'r259200' : tf === '7d' ? 'r604800' : 'r2592000';
+        const inDays = tf === '24h' ? '1' : tf === '3d' ? '3' : tf === '7d' ? '7' : '30';
+
+        document.getElementById('liveBool').textContent = `("HR Coordinator" OR "HR Assistant" OR "HR Officer" OR "People and Culture" OR "HR Graduate") AND ("entry level" OR "fresh graduate" OR "0-1" OR "0-2" OR "CIPD") AND "${city}"`;
+
+        const plats = [
+          { name: 'LinkedIn Jobs (Entry-Level)', badge: 'مفلتر بالتاريخ', desc: 'يفتح مباشرة شواغر الدخول مع فلتر آخر المدة المختارة.', url: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(role)}&location=${encodeURIComponent(city === 'Saudi Arabia' ? 'Saudi Arabia' : city + ', Saudi Arabia')}&f_TPR=${liTime}&f_E=2` },
+          { name: 'Indeed السعودية', badge: `آخر ${inDays} يوم`, desc: 'نتائج محدثة مجمّعة من مواقع الشركات السعودية.', url: `https://sa.indeed.com/jobs?q=${encodeURIComponent(role)}&l=${encodeURIComponent(loc)}&fromage=${inDays}` },
+          { name: 'صبّار — للخريجين', badge: '0–1 سنة', desc: 'سريع جداً لوظائف الدخول والسعوديين الجدد.', url: 'https://sabbar.com/en/jobs/r-employee-relations-officer-f-for-fresh-graduates' },
+          { name: 'بيت.كوم (Bayt)', badge: 'CIPD & HR', desc: 'شواغر الموارد البشرية والشركات الكبرى في السعودية.', url: `https://www.bayt.com/en/saudi-arabia/jobs/${encodeURIComponent(slugRole)}-jobs/` },
+          { name: 'Naukrigulf', badge: 'Easy Apply', desc: 'شواغر الرياض وجدة والشرقية والمشاريع الكبرى.', url: `https://www.naukrigulf.com/${encodeURIComponent(slugRole)}-jobs-in-${city === 'Saudi Arabia' ? 'saudi-arabia' : encodeURIComponent(slugCity)}` },
+          { name: 'جدارات وطاقات', badge: 'وطنية', desc: 'الفرص الحكومية وشبه الحكومية وتمهير.', url: 'https://jadarat.sa/' }
+        ];
+        document.getElementById('livePlatformsGrid').innerHTML = plats.map((p) => `
+          <div class="card stack" style="background:var(--bg);padding:14px;justify-content:space-between">
+            <div class="stack" style="gap:6px">
+              <div class="row between"><strong style="font-size:13px">${esc(p.name)}</strong><span class="pill pill-primary">${esc(p.badge)}</span></div>
+              <div class="muted">${esc(p.desc)}</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">فتح النتائج ↗</a>
+          </div>
+        `).join('');
+
+        document.getElementById('employersGrid').innerHTML = EMPLOYERS.map((e) => `
+          <a class="card" style="background:var(--bg);padding:12px" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">
+            <div style="font-weight:700;font-size:12px">${esc(e.name)} ↗</div>
+            <div class="muted">${esc(e.role)}</div>
+          </a>
+        `).join('');
+      }
+
+      function renderApps() {
+        const all = mergedJobs();
+        const items = [
+          ...state.applications.map((a) => {
+            const j = all.find((x) => x.id === a.jobId);
+            if (!j) return null;
+            return { key: a.jobId, ext: false, title: j.title, company: j.company, city: j.city, source: j.source, url: j.url, status: a.status, appliedAt: a.appliedAt, note: a.note || '' };
+          }).filter(Boolean),
+          ...state.externalApps.map((e) => ({ ...e, ext: true }))
+        ];
+        document.getElementById('kpiTotal').textContent = items.length;
+        document.getElementById('kpiApplied').textContent = items.filter((i) => i.status === 'تم التقديم').length;
+        document.getElementById('kpiReview').textContent = items.filter((i) => i.status === 'قيد المراجعة').length;
+        document.getElementById('kpiInterview').textContent = items.filter((i) => i.status === 'دعوة مقابلة').length;
+
+        document.querySelectorAll('.app-chip').forEach((c) => c.classList.toggle('active', c.dataset.appFilter === state.appFilter));
+        const shown = state.appFilter === 'all' ? items : items.filter((i) => i.status === state.appFilter);
+        const listEl = document.getElementById('appsList');
+        const empty = document.getElementById('appsEmpty');
+        if (!shown.length) { listEl.innerHTML = ''; empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        listEl.innerHTML = shown.map((it) => `
+          <div class="card stack" style="gap:10px">
+            <div class="row between">
+              <div class="stack" style="gap:4px;min-width:0">
+                <div class="row" style="gap:6px">
+                  <span class="pill ${it.status === 'دعوة مقابلة' ? 'pill-success' : it.status === 'قيد المراجعة' ? 'pill-warning' : it.status === 'مرفوض' ? 'pill-danger' : 'pill-primary'}">${esc(it.status)}</span>
+                  <span class="pill pill-muted">${esc(it.source)}</span>
+                  <span class="muted">${esc(it.appliedAt)}</span>
+                </div>
+                <strong>${esc(it.title)}</strong>
+                <div class="muted">${esc(it.company)} · ${esc(it.city)}</div>
+              </div>
+              <div class="row">
+                ${it.url ? `<a class="btn btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">الإعلان ↗</a>` : ''}
+                <select class="select" style="width:auto;padding:6px 10px;font-size:12px" data-st="${esc(it.key)}" data-ext="${it.ext ? '1' : '0'}">
+                  ${['تم التقديم', 'قيد المراجعة', 'دعوة مقابلة', 'مرفوض'].map((s) => `<option value="${s}" ${it.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                <button class="btn btn-sm" data-rm="${esc(it.key)}" data-ext="${it.ext ? '1' : '0'}" type="button">حذف</button>
+              </div>
+            </div>
+            <input class="input" data-note="${esc(it.key)}" data-ext="${it.ext ? '1' : '0'}" value="${esc(it.note)}" placeholder="ملاحظة متابعة..." />
+          </div>
+        `).join('');
+      }
+
+      function toggleApplied(id) {
+        const exists = state.applications.some((a) => a.jobId === id);
+        if (exists) {
+          state.applications = state.applications.filter((a) => a.jobId !== id);
+          toast('تم إلغاء تعليم الوظيفة');
+        } else {
+          state.applications.unshift({ jobId: id, status: 'تم التقديم', appliedAt: new Date().toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' }), note: '' });
+          toast('تم تسجيل الطلب في «طلباتي»');
+        }
+        persist(); renderJobs(); renderApps();
+        if (state.detailId === id) openDetail(id);
+      }
+
+      function toggleSave(id) {
+        state.savedIds = state.savedIds.includes(id) ? state.savedIds.filter((x) => x !== id) : [...state.savedIds, id];
+        persist(); renderJobs();
+        if (state.detailId === id) openDetail(id);
+      }
+
+      function openDetail(id) {
+        const j = mergedJobs().find((x) => x.id === id);
+        if (!j) return;
+        state.detailId = id;
+        document.getElementById('dSource').textContent = j.source;
+        document.getElementById('dDate').textContent = j.postedDate || '';
+        document.getElementById('dTitle').textContent = j.title;
+        document.getElementById('dMeta').textContent = `${j.company} · ${j.city} · ${j.expLabel || ''}`;
+        document.getElementById('dApplyLink').href = j.url;
+        document.getElementById('dMarkBtn').textContent = j.application ? 'قدّمت ✓' : 'تم التقديم';
+        document.getElementById('dMarkBtn').className = j.application ? 'btn btn-success' : 'btn';
+        document.getElementById('dSaveBtn').textContent = j.isSaved ? 'محفوظة ★' : 'حفظ ☆';
+        const letter = buildCoverLetter(j.company, j.titleEn || j.title, j.city);
+        document.getElementById('dBody').innerHTML = `
+          <div class="card row between" style="background:var(--bg);padding:12px;flex-wrap:nowrap">
+            <div class="muted" style="line-height:1.6">${esc(j.whyFit || j.summary || '')}</div>
+            ${ringSvg(j.score)}
+          </div>
+          <div><strong style="font-size:12px">ملخص الفرصة</strong><p class="muted" style="margin:6px 0 0;line-height:1.65">${esc(j.summary || '')}</p></div>
+          <div class="stack" style="gap:6px" dir="ltr">
+            <div class="row between"><strong style="font-size:12px">Tailored English Cover Letter</strong><button id="dCopyBtn" class="btn btn-primary btn-sm" type="button">Copy Letter</button></div>
+            <textarea id="dLetterBox" class="textarea" rows="11">${esc(letter)}</textarea>
+          </div>
+        `;
+        document.getElementById('dCopyBtn').onclick = () => copy(document.getElementById('dLetterBox').value, 'English cover letter copied!');
+        document.getElementById('detailModal').classList.remove('hidden');
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        ['jobs', 'updates', 'applications', 'profile'].forEach((t) => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'updates') renderUpdates();
+        if (tab === 'applications') renderApps();
+      }
+
+      async function fetchFeed() {
+        try {
+          const res = await fetch('./data/jobs.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          state.remoteJobs = Array.isArray(data.jobs) ? data.jobs : [];
+          state.lastUpdatedLabel = data.lastUpdatedLabel || 'حديث';
+          renderJobs();
+          renderApps();
+        } catch (err) {
+          document.getElementById('feedMeta').textContent = 'تعذر تحميل data/jobs.json — شغّل التطبيق عبر خادم/GitHub Pages';
+        }
+      }
+
+      // Populate English tab
+      document.getElementById('enSummaryBox').value = EN_SUMMARY;
+      document.getElementById('enMasterLetterBox').value = buildCoverLetter('[Company Name]', '[Job Title]', 'Saudi Arabia');
+
+      // Events
+      document.querySelectorAll('.tab-btn').forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
+      document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderJobs(); };
+      document.getElementById('sortSelect').onchange = (e) => { state.sort = e.target.value; renderJobs(); };
+      document.getElementById('resetSearchBtn').onclick = () => { state.search = ''; state.chip = 'all'; document.getElementById('searchInput').value = ''; document.querySelectorAll('#quickChips .chip').forEach((c) => c.classList.toggle('active', c.dataset.chip === 'all')); renderJobs(); };
+      document.getElementById('refreshFeedBtn').onclick = () => { fetchFeed(); toast('جاري تحديث الوظائف...'); };
+      document.getElementById('copyGeneralLetterBtn').onclick = () => copy(buildCoverLetter('[Company Name]', 'HR Coordinator / Graduate HR', 'Saudi Arabia'), 'English cover letter copied!');
+      document.getElementById('copySummaryBtn').onclick = () => copy(EN_SUMMARY, 'English summary copied!');
+      document.getElementById('copyMasterLetterBtn').onclick = () => copy(document.getElementById('enMasterLetterBox').value, 'Cover letter copied!');
+      document.getElementById('contactPhone').value = state.contactPhone;
+      document.getElementById('contactEmail').value = state.contactEmail;
+      document.getElementById('saveContactBtn').onclick = () => {
+        state.contactPhone = document.getElementById('contactPhone').value.trim();
+        state.contactEmail = document.getElementById('contactEmail').value.trim();
+        persist();
+        document.getElementById('enMasterLetterBox').value = buildCoverLetter('[Company Name]', '[Job Title]', 'Saudi Arabia');
+        toast('Saved privately on this device!');
+      };
+
+      document.getElementById('quickChips').onclick = (e) => {
+        const c = e.target.closest('.chip'); if (!c) return;
+        state.chip = c.dataset.chip;
+        document.querySelectorAll('#quickChips .chip').forEach((x) => x.classList.toggle('active', x === c));
+        renderJobs();
+      };
+      document.getElementById('jobsList').onclick = (e) => {
+        const o = e.target.closest('[data-open]'); if (o) return openDetail(o.dataset.open);
+        const a = e.target.closest('[data-apply]'); if (a) return toggleApplied(a.dataset.apply);
+        const s = e.target.closest('[data-save]'); if (s) return toggleSave(s.dataset.save);
+        const cp = e.target.closest('[data-copy]');
+        if (cp) {
+          const j = mergedJobs().find((x) => x.id === cp.dataset.copy);
+          if (j) copy(buildCoverLetter(j.company, j.titleEn || j.title, j.city), `Copied English letter for ${j.company}`);
+        }
+      };
+
+      ['liveRoleSelect', 'liveCitySelect', 'liveTimeSelect'].forEach((id) => document.getElementById(id).onchange = renderUpdates);
+      document.getElementById('copyBoolBtn').onclick = () => copy(document.getElementById('liveBool').textContent, 'تم نسخ عبارة التنبيه!');
+
+      document.getElementById('importJsonBtn').onclick = () => {
+        const raw = document.getElementById('jsonInput').value.trim();
+        const st = document.getElementById('jsonStatus');
+        try {
+          const arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) throw new Error();
+          let added = 0;
+          const seen = new Set(mergedJobs().map((j) => (j.url || '').toLowerCase()));
+          arr.forEach((it, idx) => {
+            if (!it?.title || !it?.url) return;
+            const k = String(it.url).toLowerCase();
+            if (seen.has(k)) return;
+            seen.add(k);
+            state.customJobs.unshift({ id: it.id || ('usr_' + Date.now() + '_' + idx), ...it });
+            added++;
+          });
+          persist(); renderJobs();
+          document.getElementById('jsonInput').value = '';
+          st.textContent = added ? `تمت إضافة ${added} وظيفة جديدة` : 'لا توجد روابط جديدة';
+          toast(st.textContent);
+        } catch (e) { st.textContent = 'صيغة JSON غير صالحة'; }
+      };
+
+      document.getElementById('closeDetailBtn').onclick = () => document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('detailBackdrop').onclick = () => document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('dMarkBtn').onclick = () => state.detailId && toggleApplied(state.detailId);
+      document.getElementById('dSaveBtn').onclick = () => state.detailId && toggleSave(state.detailId);
+
+      document.querySelectorAll('[data-app-filter]').forEach((el) => el.onclick = () => { state.appFilter = el.dataset.appFilter; renderApps(); });
+      document.getElementById('goJobsBtn').onclick = () => switchTab('jobs');
+      document.getElementById('appsList').onclick = (e) => {
+        const rm = e.target.closest('[data-rm]'); if (!rm) return;
+        if (rm.dataset.ext === '1') state.externalApps = state.externalApps.filter((a) => a.key !== rm.dataset.rm);
+        else state.applications = state.applications.filter((a) => a.jobId !== rm.dataset.rm);
+        persist(); renderJobs(); renderApps(); toast('تم الحذف');
+      };
+      document.getElementById('appsList').onchange = (e) => {
+        const sel = e.target.closest('[data-st]'); if (!sel) return;
+        const list = sel.dataset.ext === '1' ? state.externalApps : state.applications;
+        const t = list.find((a) => (a.key || a.jobId) === sel.dataset.st);
+        if (t) { t.status = sel.value; persist(); renderApps(); toast('تم تحديث الحالة'); }
+      };
+      document.getElementById('appsList').oninput = (e) => {
+        const inp = e.target.closest('[data-note]'); if (!inp) return;
+        const list = inp.dataset.ext === '1' ? state.externalApps : state.applications;
+        const t = list.find((a) => (a.key || a.jobId) === inp.dataset.note);
+        if (t) { t.note = inp.value; persist(); }
+      };
+
+      document.getElementById('addManualBtn').onclick = () => document.getElementById('manualModal').classList.remove('hidden');
+      document.getElementById('closeManualBtn').onclick = () => document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('cancelManualBtn').onclick = () => document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('manualBackdrop').onclick = () => document.getElementById('manualModal').classList.add('hidden');
+      document.getElementById('saveManualBtn').onclick = () => {
+        const title = document.getElementById('manRole').value.trim();
+        const company = document.getElementById('manCompany').value.trim();
+        if (!title || !company) return toast('أدخل المسمى واسم الشركة');
+        state.externalApps.unshift({
+          key: 'ext_' + Date.now(), title, company,
+          city: document.getElementById('manCity').value.trim() || 'Saudi Arabia',
+          source: document.getElementById('manSource').value,
+          note: document.getElementById('manNote').value.trim(),
+          status: 'تم التقديم',
+          appliedAt: new Date().toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' })
+        });
+        persist(); renderJobs(); renderApps();
+        document.getElementById('manualModal').classList.add('hidden');
+        toast('تمت إضافة الطلب');
+      };
+
+      document.getElementById('exportCsvBtn').onclick = () => {
+        const all = mergedJobs();
+        const rows = [['Role', 'Company', 'City', 'Source', 'Status', 'Date', 'URL', 'Notes']];
+        state.applications.forEach((a) => {
+          const j = all.find((x) => x.id === a.jobId);
+          if (j) rows.push([j.titleEn || j.title, j.company, j.city, j.source, a.status, a.appliedAt, j.url, a.note || '']);
+        });
+        state.externalApps.forEach((e) => rows.push([e.title, e.company, e.city, e.source, e.status, e.appliedAt, '', e.note || '']));
+        if (rows.length === 1) return toast('لا توجد طلبات للتصدير');
+        const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = 'abdulrahim_applications.csv'; a.click();
+      };
+
+      // Install guide & PWA beforeinstallprompt
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('installAppBtn').classList.remove('hidden');
+      });
+      document.getElementById('installAppBtn').onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('installAppBtn').classList.add('hidden');
+      };
+      document.getElementById('iosHintBtn').onclick = () => document.getElementById('installGuideModal').classList.remove('hidden');
+      document.getElementById('closeInstallBtn').onclick = () => document.getElementById('installGuideModal').classList.add('hidden');
+      document.getElementById('okInstallBtn').onclick = () => document.getElementById('installGuideModal').classList.add('hidden');
+      document.getElementById('installBackdrop').onclick = () => document.getElementById('installGuideModal').classList.add('hidden');
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      fetchFeed();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "description": "Add public RSS/Atom job alert feeds below (e.g., Google Alerts RSS URLs for Saudi HR entry-level roles). Zero login/scraping required.",
+  "feeds": [
+    {
+      "name": "Google Alerts (Add your own RSS URL)",
+      "source": "Google Alert",
+      "url": ""
+    }
+  ]
+}
