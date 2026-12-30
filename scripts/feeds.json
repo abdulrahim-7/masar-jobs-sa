@@ -2,9 +2,14 @@
   "description": "Public RSS/Atom job alert feeds polled every 6 hours by GitHub Actions (zero login/scraping required).",
   "feeds": [
     {
-      "name": "Google Alerts — HR Saudi Arabia",
+      "name": "Google Alerts — HR Coordinator / Assistant / Officer (KSA)",
       "source": "Google Alert",
       "url": "https://www.google.com/alerts/feeds/02455054296816207965/4914018892014367930"
+    },
+    {
+      "name": "Google Alerts — People & Culture / Employee Relations / CIPD (KSA)",
+      "source": "Google Alert",
+      "url": "https://www.google.com/alerts/feeds/02455054296816207965/15682869983062466583"
     }
   ]
 }
