@@ -36,14 +36,19 @@ FEEDS_PATH = ROOT / "scripts" / "feeds.json"
 MAX_AGE_DAYS = int(os.getenv("MAX_JOB_AGE_DAYS", "45"))
 MAX_TOTAL_JOBS = int(os.getenv("MAX_TOTAL_JOBS", "80"))
 
+# Programs excluded due to age eligibility (user is over 30)
+EXCLUDED_KEYWORDS = [
+    "tamheer", "تمهير", "neom grow", "grow program",
+]
+
 # Relevance keywords tailored to Abdulrahim Almalki (CIPD Level 5, entry-level HR / GDP)
 ROLE_KEYWORDS = [
     "hr coordinator", "hr assistant", "hr officer", "hr generalist",
     "hr specialist", "hr operations", "hr associate", "hr intern",
     "human resources", "people and culture", "people & culture",
     "employee relations", "talent acquisition", "cipd",
-    "graduate development", "gdp", "fresh graduate", "tamheer",
-    "موارد بشرية", "منسق موارد", "مساعد موارد", "أخصائي موارد", "تمهير", "تطوير الخريجين",
+    "graduate development", "gdp", "fresh graduate",
+    "موارد بشرية", "منسق موارد", "مساعد موارد", "أخصائي موارد", "تطوير الخريجين",
 ]
 
 LOCATION_KEYWORDS = [
@@ -55,8 +60,8 @@ LOCATION_KEYWORDS = [
 
 ENTRY_HINTS = [
     "0-1", "0–1", "0 - 1", "0-2", "0–2", "0 - 2", "1 year", "entry", "entry-level",
-    "fresh graduate", "graduate", "gdp", "intern", "trainee", "tamheer",
-    "coordinator", "assistant", "associate", "officer", "junior", "تمهير", "حديث تخرج", "منسق", "مساعد",
+    "fresh graduate", "graduate", "gdp", "intern", "trainee",
+    "coordinator", "assistant", "associate", "officer", "junior", "حديث تخرج", "منسق", "مساعد",
 ]
 
 STRETCH_HINTS = [
@@ -94,7 +99,14 @@ def job_id_from_url(url: str) -> str:
     return "auto_" + hashlib.sha1(normalize_url(url).encode("utf-8")).hexdigest()[:12]
 
 
+def is_excluded(title: str, summary: str) -> bool:
+    blob = f"{title} {summary}".lower()
+    return any(k in blob for k in EXCLUDED_KEYWORDS)
+
+
 def is_relevant(title: str, summary: str) -> bool:
+    if is_excluded(title, summary):
+        return False
     blob = f"{title} {summary}".lower()
     has_role = any(k in blob for k in ROLE_KEYWORDS)
     has_loc = any(k in blob for k in LOCATION_KEYWORDS)
@@ -103,7 +115,7 @@ def is_relevant(title: str, summary: str) -> bool:
 
 def classify_job(title: str, summary: str) -> tuple[str, str, int, list[str], bool, bool]:
     blob = f"{title} {summary}".lower()
-    is_gdp = any(k in blob for k in ["graduate development", "gdp", "graduate program", "tamheer", "تمهير", "تطوير الخريجين"])
+    is_gdp = any(k in blob for k in ["graduate development", "gdp", "graduate program", "تطوير الخريجين"])
     is_saudi = any(k in blob for k in ["saudi national", "saudi only", "saudis only", "للسعوديين", "توطين"])
     tags: list[str] = []
 
