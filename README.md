@@ -1,4 +1,4 @@
-# مَسار — Masar (PWA + Daily Auto-Updater)
+# Abdulrahim Jobs (PWA + Daily Auto-Updater)
 
 تطبيق ويب قابل للتثبيت على الجوال (**iPhone & Android**) مخصّص لـ **Abdulrahim Almalki, Assoc CIPD**، يجمع وظائف الموارد البشرية وبرامج الخريجين المناسبة في السعودية، مع خطابات تقديم وملخص احترافي **باللغة الإنجليزية فقط** دون ادعاء خبرة عمل سابقة في الـ HR، ونظام تحديث يومي تلقائي عبر **GitHub Actions**.
 

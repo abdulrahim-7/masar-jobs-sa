@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Daily job feed updater for Masar (Abdulrahim Almalki, Assoc CIPD).
+Daily job feed updater for Abdulrahim Jobs (Abdulrahim Almalki, Assoc CIPD).
 
 Uses ONLY sanctioned, public, and user-authorized sources:
 1. Public RSS/Atom feeds listed in `scripts/feeds.json` (or RSS_FEEDS env var).
@@ -191,7 +191,7 @@ def fetch_rss_feeds() -> list[dict[str, Any]]:
         url = feed["url"].strip()
         source = feed.get("source") or feed.get("name") or "RSS Feed"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "MasarJobDigest/1.0 (+personal-job-tracker)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "AbdulrahimJobsDigest/1.0 (+personal-job-tracker)"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
@@ -370,7 +370,7 @@ def send_telegram_digest(new_jobs: list[dict[str, Any]]) -> None:
         return
 
     top = new_jobs[:10]
-    lines = [f"مَسار — تم العثور على {len(new_jobs)} وظيفة جديدة مناسبة اليوم:"]
+    lines = [f"Abdulrahim Jobs — تم العثور على {len(new_jobs)} وظيفة جديدة مناسبة اليوم:"]
     for i, j in enumerate(top, 1):
         lines.append(f"\n{i}. {j['title']}\n   {j['company']} · {j['city']} ({j['source']})\n   {j['url']}")
     text = "\n".join(lines)[:3900]

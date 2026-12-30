@@ -1,4 +1,4 @@
-const CACHE_NAME = 'masar-shell-v1';
+const CACHE_NAME = 'abdulrahim-jobs-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
