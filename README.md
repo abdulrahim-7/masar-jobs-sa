@@ -10,7 +10,7 @@
   1. روابط **RSS العامة** (مثل تنبيهات Google Alerts) المضافة في `scripts/feeds.json` أو متغير `RSS_FEEDS`.
   2. (اختياري) رسائل **تنبيهات الوظائف الرسمية** (`LinkedIn / Indeed / Bayt / Sabbar / Naukrigulf`) من بريدك عبر IMAP.
   3. (اختياري) إرسال ملخص صباحي تلقائي على **Telegram**.
-- `.github/workflows/update-jobs.yml`: يعمل تلقائياً يومياً الساعة **06:00 صباحاً بتوقيت الرياض (03:00 UTC)**، يحدّث `data/jobs.json`، وينشر التطبيق مجاناً على **GitHub Pages**.
+- `.github/workflows/update-jobs.yml`: يعمل تلقائياً **كل 6 ساعات** (6:00 صباحاً، 12:00 ظهراً، 6:00 مساءً، 12:00 منتصف الليل بتوقيت الرياض / `03:00, 09:00, 15:00, 21:00 UTC`)، يحدّث `data/jobs.json`، وينشر التطبيق مجاناً على **GitHub Pages**.
 
 ## 1) رفع التطبيق وتفعيل التحديث التلقائي (مجاني 100%)
 1. أنشئ مستودع جديد (Repository) على GitHub (مثلاً `masar-jobs-sa`).

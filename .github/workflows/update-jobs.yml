@@ -1,9 +1,9 @@
-name: Daily Job Feed Update & PWA Deploy
+name: 6-Hour Job Feed Update & PWA Deploy
 
 on:
   schedule:
-    # Runs every day at 03:00 UTC (06:00 AM Riyadh time)
-    - cron: "0 3 * * *"
+    # Runs every 6 hours: 06:00, 12:00, 18:00, 00:00 Riyadh time (03,09,15,21 UTC)
+    - cron: "0 3,9,15,21 * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
